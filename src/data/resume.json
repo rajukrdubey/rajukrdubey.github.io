@@ -1,6 +1,6 @@
 {
   "_note": "Single source for the Resume page AND public/documents/resume.pdf. After editing, run: python3 scripts/make_resume.py. Add only real items. Leave certifications empty until you have them.",
-  "name": "Raju Kumar Dubey",
+  "name": "Raju Kumar",
   "title": "Public Policy Research | Governance Analysis | Political Research | Digital Governance",
   "location": "Delhi NCR, India",
   "email": "rajukr.self@gmail.com",
