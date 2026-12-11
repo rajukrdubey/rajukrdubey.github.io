@@ -5,7 +5,7 @@
 // ============================================================
 
 export const profile = {
-  name: 'Raju Kumar Dubey',
+  name: 'Raju Kumar',
   headline:
     'Public Policy Research | Governance Analysis | Political Research | Digital Governance',
   location: 'Delhi NCR, India',
