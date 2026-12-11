@@ -1,5 +1,5 @@
 
-name: Bootstrap and deploy portfolio
+name: Extract source and deploy portfolio
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -18,21 +18,45 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
-      - name: Extract portfolio
+      - name: Extract source permanently (first run only)
         run: |
-          unzip -q policy-portfolio-complete.zip -d /tmp/portfolio
-          cp -a /tmp/portfolio/policy-portfolio/. .
-          rm policy-portfolio-complete.zip
+          if [ ! -f .portfolio-source-extracted ]; then
+            test -f policy-portfolio-complete.zip
 
-      - uses: actions/setup-node@v4
+            mkdir -p /tmp/portfolio
+            unzip -q policy-portfolio-complete.zip -d /tmp/portfolio
+
+            test -f /tmp/portfolio/policy-portfolio/package.json
+
+            cp -a /tmp/portfolio/policy-portfolio/. .
+
+            touch .portfolio-source-extracted
+
+            rm -f .github/workflows/bootstrap.yml
+
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+            git add -A
+            git commit -m "Extract editable portfolio source files"
+            git push origin HEAD:main
+          else
+            echo "Source already extracted. Using editable repository files."
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Configure website URL
+      - name: Configure root website URL
         run: |
           echo "VITE_BASE=/" >> "$GITHUB_ENV"
           echo "SITE_URL=https://rajukrdubey.github.io" >> "$GITHUB_ENV"
@@ -41,19 +65,23 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build website
+      - name: Validate and build
         run: npm run build
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
     steps:
-      - id: deployment
+      - name: Deploy website
+        id: deployment
         uses: actions/deploy-pages@v4
