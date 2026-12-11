@@ -1,0 +1,76 @@
+{
+  "_note": "Single source for the Resume page AND public/documents/resume.pdf. After editing, run: python3 scripts/make_resume.py. Add only real items. Leave certifications empty until you have them.",
+  "name": "Raju Kumar Dubey",
+  "title": "Public Policy Research | Governance Analysis | Political Research | Digital Governance",
+  "location": "Delhi NCR, India",
+  "email": "rajukr.self@gmail.com",
+  "links": [
+    "GitHub: https://github.com/rajukrdubey"
+  ],
+  "summary": "Electrical and electronics engineer with prior professional experience in Java software development at Cognizant, transitioning into public policy research, governance analysis and political research. Brings a technical problem-solving background and sustained, self-directed study of Indian polity, public administration and the economy. Developing practical research capability through independently produced, source-led projects, policy brief structures and data-analysis demonstrations. Research samples and synthetic datasets are clearly labelled; no client or campaign experience is claimed.",
+  "education": [
+    {
+      "degree": "Bachelor's Degree in Electrical & Electronics Engineering",
+      "institution": "Birla Institute of Technology, Mesra, Ranchi",
+      "year": "2015"
+    }
+  ],
+  "employment": [
+    {
+      "role": "Software Developer",
+      "organisation": "Cognizant",
+      "period": "2015–2018",
+      "bullets": [
+        "Professional experience in Java application development in an IT services environment. Detailed project outcomes and technology stack are not included because supporting records have not been added to this portfolio."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Independent Policy and Governance Research Portfolio",
+      "period": "2026",
+      "note": "Self-initiated portfolio project; not client work or a commissioned assignment.",
+      "bullets": [
+        "Designed and developed a public research portfolio using React, TypeScript and Tailwind CSS.",
+        "Created structured sample formats for policy research, policy briefs, practice case studies and interactive data demonstrations.",
+        "Documented evidence requirements, source-status labels, research limitations and synthetic-data disclosures."
+      ]
+    },
+    {
+      "title": "Policy Research and Political Analysis Practice Samples",
+      "period": "2026",
+      "note": "Independent practice work; outlines and simulations, not completed empirical research or client assignments.",
+      "bullets": [
+        "Developed research plans on youth employment, welfare delivery, Bihar development, Delhi NCR governance and AI in public administration.",
+        "Outlined public-data electoral analysis and constituency development reporting methods; no voter surveys, campaign operations or proprietary political intelligence are claimed."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Professional technology experience",
+      "items": "Java and software development (Cognizant, 2015–2018). Specific tools and project outcomes can be added when documented."
+    },
+    {
+      "group": "Research capabilities — developing",
+      "items": "Policy research, evidence synthesis, comparative analysis, report writing, research documentation and data interpretation."
+    },
+    {
+      "group": "Tools — learning or developing",
+      "items": "Excel and data visualisation (developing); Python, SQL and Power BI (learning)."
+    }
+  ],
+  "knowledgeNote": "Subject knowledge developed through independent preparation for the UPSC Civil Services Examination, 2018–2026. This is self-directed study, not employment, a professional qualification or consulting experience.",
+  "knowledge": [
+    "Indian Polity and Constitution",
+    "Governance and Public Administration",
+    "Indian Economy",
+    "Social Justice",
+    "Government Policies and Schemes",
+    "International Relations",
+    "Indian History and Geography",
+    "Ethics and Public Administration",
+    "Current Affairs and Political Developments"
+  ],
+  "certifications": []
+}
