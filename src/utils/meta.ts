@@ -3,7 +3,7 @@ import { projects, politicalProjects } from '../data/projects.js';
 import { publications } from '../data/publications.js';
 
 export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://your-username.github.io/your-repo-name').replace(/\/$/, '');
-const NAME = 'Raju Kumar Dubey';
+const NAME = 'Raju Kumar';
 
 type Meta = { title: string; description: string; noindex?: boolean };
 type Item = { id: string; title: string; summary: string };
@@ -22,7 +22,7 @@ const pages: Record<string, Meta> = {
   '/briefs': { title: `Policy Briefs | ${NAME}`, description: 'Sample policy briefs on youth employability, urban governance, AI in government, healthcare in Bihar and digital transformation.' },
   '/skills': { title: `Skills and Expertise | ${NAME}`, description: 'Policy, political consulting, technology and research skills, with honest levels and the basis for each.' },
   '/resume': { title: `Resume | ${NAME}`, description: 'ATS-friendly resume: education, software development experience, independent research and policy knowledge.' },
-  '/contact': { title: `Contact | ${NAME}`, description: 'Contact Raju Kumar Dubey for research collaboration, governance advisory conversations and opportunities in public policy.' },
+  '/contact': { title: `Contact | ${NAME}`, description: 'Contact Raju Kumar for research collaboration, governance advisory conversations and opportunities in public policy.' },
 };
 
 const dynamic: [string, Item[], string][] = [
